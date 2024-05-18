@@ -1,3 +1,10 @@
+This project is a fork of the GNU Compiler Collection (GCC) with
+bootstrapping purposes, of which the primary goal is to provide
+support for RISC-V and Musl libc, without negatively affecting the
+normal GCC 4.6.4 functionality.
+
+---
+
 This directory contains the GNU Compiler Collection (GCC).
 
 The GNU Compiler Collection is free software.  See the files whose
