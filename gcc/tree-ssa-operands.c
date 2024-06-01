@@ -300,7 +300,6 @@ static inline void *
 ssa_operand_alloc (unsigned size)
 {
   char *ptr;
-  int x;
 
   gcc_assert (size == sizeof (struct use_optype_d)
 	      || size == sizeof (struct def_optype_d));
@@ -335,8 +334,8 @@ ssa_operand_alloc (unsigned size)
       gimple_ssa_operands (cfun)->operand_memory_index = 0;
     }
 
-  x = gimple_ssa_operands (cfun)->operand_memory_index;
-  ptr = &(gimple_ssa_operands (cfun)->operand_memory->mem[x]);
+  ptr = &(gimple_ssa_operands (cfun)->operand_memory
+	  ->mem[gimple_ssa_operands (cfun)->operand_memory_index]);
   gimple_ssa_operands (cfun)->operand_memory_index += size;
   return ptr;
 }
